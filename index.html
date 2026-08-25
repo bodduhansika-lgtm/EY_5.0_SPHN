@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food api</title>
+</head>
+<body>
+    <h2>Food Items</h2>
+    <div id="meal"></div>
+    <script>
+        fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata")
+        .then(response=>response.json())
+        .then(data=>
+        {
+            let meals=data.meals
+            let output=""
+            for(let meal of meals)
+            {
+                output+=`
+                <h2>${meal.strMeals}</h2>
+                <img src="${meal.strMealThumb}" width="200px">
+                <hr>
+                `
+            }
+            document.getElementById("meals").innerHTML=output
+        })
+    </script>
+    
+</body>
+</html>
